@@ -1,14 +1,14 @@
 === Photo Gallery - GT3 Image Gallery & Gutenberg Block Gallery ===
 Contributors: gt3themes
-Tags: gallery, image gallery, wordpress gallery plugin, photo gallery, gallery block
+Tags: gallery, image gallery, photo gallery, gallery block, ai
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.7.7.33
+Stable tag: 2.7.7.34
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-GT3 Image Gallery - create photo gallery, video gallery, block gallery, slider and more with ease. All photo galleries are responsive and loading fast
+Photo gallery & image gallery plugin with video, block and slider galleries. Fast and responsive. Connect Claude, ChatGPT or Cursor via MCP.
 
 == Description ==
 
@@ -16,6 +16,20 @@ GT3 Image Gallery - create photo gallery, video gallery, block gallery, slider a
 
 Create an awesome look for your photo galleries with ease. Drag and drop images and videos to your gallery and publish them on your website in minutes. The current version of the GT3 photo & video gallery plugin works with latest Gutenberg blocks editor.
 
+
+<h3>AI Gallery Assistant: connect Claude, ChatGPT or Cursor (MCP)</h3>
+Let your AI app see your galleries. Connect Claude, ChatGPT, Cursor, Claude Code or any other app that supports MCP, and ask about your galleries in plain words:
+
+* "Which photos in my Wedding gallery have no alt text?"
+* "Suggest alt text and a caption for every image in this gallery."
+* "Pick the six strongest shots for the home page."
+
+Your app looks at the photos themselves and reads their titles, alt text and captions. In the free version it only reads: nothing on your site is changed. With Pro, the same connection can also save alt text and captions, build new galleries, reorder photos and change the layout, and every change can be undone.
+
+* Off until you turn it on in GT3 Gallery Lite, AI Assistant
+* Works with the AI app you already use: no API keys to buy
+* Your app signs in with your WordPress account, or you create a key for it
+* Needs WordPress 6.9 or newer and the free MCP Adapter plugin, which the AI Assistant page installs for you
 
 <h3>How to Add GT3 Photo & Video Gallery Block in Gutenberg</h3>
 In this video you will see how easily you can create gallery using GT3 Gutenberg photo & video gallery blocks.
@@ -136,6 +150,15 @@ If the installation does not succeed, please contact us.
 
 == Frequently Asked Questions ==
 
+= Can an AI app write alt text for my gallery images? =
+Yes. Connect your AI app on the AI Assistant page and ask it to describe the images in a gallery. In the free version the app suggests alt text and captions, and you paste them into the Media Library. Pro saves them for you, and you can undo any change.
+
+= Which AI apps can connect to my galleries? =
+Claude, ChatGPT, Cursor, Claude Code and other apps that support MCP. Claude and ChatGPT run in the cloud, so they need a public site with https. Apps on your computer, such as Cursor and Claude Code, also work with a local site.
+
+= Are my photos sent to an AI service? =
+Only when you ask your AI app about a gallery. The app then opens the images it needs through your site, as if you had uploaded them into the chat yourself. The plugin does not contact any AI service on its own, and nothing is shared while AI access is off.
+
 = How to add video to the gallery using plugin? =
 The Lite version of this plugin supports Youtube and Vimeo. The Pro one supports also self-hosted videos. To add the video to the gallery, please click any image in the gallery editor, you will get a WordPress popup window where you can add the url to the video on the right side of the page where the title, caption and other info is available.
 
@@ -181,6 +204,18 @@ You can add any type of the gallery block into the product description. But we a
 == Upgrade Notice ==
 
 == Changelog ==
+
+= 2.7.7.34 =
+* Added: AI Assistant. Connect Claude, ChatGPT, Cursor, Claude Code or another MCP app, and it can look at the photos in your galleries and read their titles, alt text and captions. Read-only: nothing on the site is changed. Off until you turn it on; needs WordPress 6.9 and the free MCP Adapter plugin
+* Security: Gallery style values are sanitized before they are printed in the page CSS
+* Security: Settings text is sanitized on save
+* Security: Gallery settings and items can be changed only by users who can edit that gallery
+* Security: Shortcode border values accept numbers only
+* Fixed: Errors when a gallery is rendered outside a post
+* Compatibility: Tested with WordPress 7.2
+* Fixed: Blank gallery Settings page
+* Fixed: Gallery preview in the block editor for the gallery post type
+* Fixed: Galleries added with a shortcode did not appear in the Elementor editor preview
 
 = 2.7.7.32 =
 * Fixed: Galleries did not render inside the iframed block editor introduced in WordPress 7.1

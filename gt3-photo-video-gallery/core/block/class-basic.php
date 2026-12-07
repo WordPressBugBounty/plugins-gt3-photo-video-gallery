@@ -35,6 +35,7 @@ abstract class Basic {
 	protected $is_elementor_editor = false;
 	protected $isCategoryEnabled = false;
 	protected $allowed_mime = array( 'image' );
+	public $defaultSettings = array();
 	
 	
 	protected $blacklist_atts = array(

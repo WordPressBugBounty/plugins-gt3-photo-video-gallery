@@ -77,6 +77,9 @@ abstract class Widget_Base extends Elementor_Widget_Base {
 				if(is_array($_styles) && count($_styles)) {
 					$_style = '';
 					foreach($_styles as $styleName => $value) {
+						$value = is_array($value)
+							? array_map(array( $this, 'sanitize_style_value' ), $value)
+							: $this->sanitize_style_value($value);
 						if(!empty($value) || (is_numeric($value))) {
 							if(!is_array($value)) {
 								$value = array( $value );
@@ -104,6 +107,14 @@ abstract class Widget_Base extends Elementor_Widget_Base {
 	 * @param array|string $selector
 	 * @param array|null   $value
 	 */
+	protected function sanitize_style_value($value){
+		if(is_int($value) || is_float($value) || is_bool($value) || null === $value) {
+			return $value;
+		}
+
+		return preg_replace('/[<>{};"\'\\\\\x00-\x1F\x7F]/', '', (string) $value);
+	}
+
 	protected function add_style($selector, $value = null){
 		$oldStyle = array();
 		if(is_array($selector) && count($selector)) {

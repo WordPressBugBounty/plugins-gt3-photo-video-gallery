@@ -110,6 +110,8 @@ function gt3pg_gallery_shortcode($attr){
 	}
 
 	$atts['border_col'] = isset($atts['border_col']) ? sanitize_hex_color($atts['border_col']) : '';
+	$atts['border_size'] = isset($atts['border_size']) ? absint($atts['border_size']) : 0;
+	$atts['border_padding'] = isset($atts['border_padding']) ? absint($atts['border_padding']) : 0;
 
 	if($atts['border_type'] === 1 || $atts['border_type'] === '1' || $atts['border_type'] === true || $atts['border_type'] === 'on' || $atts['border_type'] === 'yes') {
 		$atts['border_type'] = 'on';

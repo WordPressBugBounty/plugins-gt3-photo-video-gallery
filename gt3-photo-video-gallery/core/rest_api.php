@@ -118,7 +118,11 @@ class Rest {
 			if(!is_array($new_options)) {
 				$new_options = array();
 			}
-			array_walk_recursive($new_options,'sanitize_text_field');
+			array_walk_recursive($new_options, function(&$value, $key){
+				if(is_string($value) && 'gt3pg_text_before_head' !== $key) {
+					$value = sanitize_text_field($value);
+				}
+			});
 
 			Settings::instance()->setSettings($new_options);
 

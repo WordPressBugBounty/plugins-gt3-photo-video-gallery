@@ -92,3 +92,10 @@ function gt3pg_wp_enqueue_scripts(){
 	));
 	wp_register_script('isotope', GT3PG_JSURL.'isotope.pkgd.min.js', array( 'jquery' ), '3.0.6', true);
 }
+
+add_action('elementor/preview/enqueue_styles', function(){
+	if(!wp_style_is('blueimp-gallery.css', 'registered')) {
+		gt3pg_wp_enqueue_scripts();
+	}
+	wp_enqueue_style('blueimp-gallery.css');
+});

@@ -90,7 +90,11 @@ if(!class_exists('GT3_Post_Type_Gallery')) {
 
 			$newSettings = $_POST['newSettings'];
 
-			array_walk_recursive($newSettings,'sanitize_text_field');
+			array_walk_recursive($newSettings, function(&$value, $key){
+				if(is_string($value) && 'gt3pg_text_before_head' !== $key) {
+					$value = sanitize_text_field($value);
+				}
+			});
 
 
 			$oldSettings  = $this->settings_options;
@@ -190,7 +194,7 @@ if(!class_exists('GT3_Post_Type_Gallery')) {
 							wp_enqueue_style('wp-element');
 							wp_enqueue_style('wp-blocks-library');
 
-							wp_enqueue_script('gt3pg_cpt-settings', GT3PG_LITE_JS_URL.'admin/cpt-settings.js');
+							wp_enqueue_script('gt3pg_cpt-settings', GT3PG_LITE_JS_URL.'admin/cpt-settings.js', array( 'lodash', 'wp-editor', 'wp-components' ));
 
 							$settings = Settings::instance();
 							$assets   = Assets::instance();
@@ -539,8 +543,8 @@ if(!class_exists('GT3_Post_Type_Gallery')) {
 					'show_in_rest'      => true,
 					'single'            => true,
 					'sanitize_callback' => 'sanitize_text_field',
-					'auth_callback'     => function(){
-						return current_user_can('edit_posts');
+					'auth_callback'     => function($allowed, $meta_key, $object_id){
+						return current_user_can('edit_post', $object_id);
 					}
 				)
 			);
@@ -550,8 +554,8 @@ if(!class_exists('GT3_Post_Type_Gallery')) {
 					'show_in_rest'      => true,
 					'single'            => true,
 					'sanitize_callback' => 'sanitize_text_field',
-					'auth_callback'     => function(){
-						return current_user_can('edit_posts');
+					'auth_callback'     => function($allowed, $meta_key, $object_id){
+						return current_user_can('edit_post', $object_id);
 					}
 				)
 			);
@@ -561,18 +565,29 @@ if(!class_exists('GT3_Post_Type_Gallery')) {
 					'show_in_rest'      => true,
 					'single'            => true,
 					'sanitize_callback' => 'absint',
-					'auth_callback'     => function(){
-						return current_user_can('edit_posts');
+					'auth_callback'     => function($allowed, $meta_key, $object_id){
+						return current_user_can('edit_post', $object_id);
 					}
 				)
 			);
 			register_post_meta(
 				self::post_type, '_cpt_gt3_gallery_attributes', array(
 					'single'            => true,
-					'auth_callback'     => function(){
-						return current_user_can('edit_posts');
+					'auth_callback'     => function($allowed, $meta_key, $object_id){
+						return current_user_can('edit_post', $object_id);
 					},
 					'sanitize_callback' => function($value){
+						if(is_string($value)) {
+							$decoded = json_decode($value, true);
+							$value   = is_array($decoded) ? $decoded : $value;
+						}
+						if(is_array($value)) {
+							array_walk_recursive($value, function(&$item){
+								if(is_string($item)) {
+									$item = sanitize_text_field($item);
+								}
+							});
+						}
 						$json  = wp_json_encode($value);
 						$value = (!json_last_error()) ? $json : $value;
 
@@ -1089,6 +1104,16 @@ if(!class_exists('GT3_Post_Type_Gallery')) {
 			return $content;
 		}
 
+		private static function is_elementor_editor(){
+			if(!did_action('elementor/loaded') || !class_exists('\Elementor\Plugin')) {
+				return false;
+			}
+			$elementor = \Elementor\Plugin::$instance;
+
+			return ($elementor->editor && $elementor->editor->is_edit_mode())
+				|| ($elementor->preview && $elementor->preview->is_preview_mode());
+		}
+
 		public function render_shortcode($atts){
 			global $post;
 			static $rendered = false;
@@ -1117,7 +1142,7 @@ if(!class_exists('GT3_Post_Type_Gallery')) {
 			} else {
 				$atts = shortcode_atts(
 					array(
-						'id'   => $post->ID,
+						'id'   => $post instanceof \WP_Post ? $post->ID : 0,
 						'type' => '',
 						'ids'  => '',
 					), $atts
@@ -1133,7 +1158,7 @@ if(!class_exists('GT3_Post_Type_Gallery')) {
 					$atts['ids'] = self::get_gallery_images($atts['id']);
 				}
 			}
-			if(!$isREST && (($post->post_type === self::post_type && $rendered) || !did_action('template_redirect') || doing_action('wp_head') || doing_action('wpseo_head'))) {
+			if(!$isREST && (($post instanceof \WP_Post && $post->post_type === self::post_type && $rendered) || (!self::is_elementor_editor() && (!did_action('template_redirect') || doing_action('wp_head') || doing_action('wpseo_head'))))) {
 				return '';
 			}
 
@@ -1178,7 +1203,7 @@ if(!class_exists('GT3_Post_Type_Gallery')) {
 				$settings = array_merge(
 					$settings,
 					array(
-						'_uid'           => substr(md5($atts['id'].$post->post_type), 0, 8),
+						'_uid'           => substr(md5($atts['id'].($post instanceof \WP_Post ? $post->post_type : '')), 0, 8),
 						'_blockName'     => $atts['type'],
 						'fromElementor'  => true,
 						'className'      => '',

@@ -18,6 +18,11 @@ Settings::instance();
 Assets::instance();
 Elementor\Core::instance();
 Usage::instance();
+Abilities::instance();
+OAuth::instance();
+if(is_admin()) {
+	AI_Admin::instance();
+}
 
 if (!defined('GT3PG_PRO_FILE')) {
 	require_once __DIR__.'/cpt/gallery/init.php';
