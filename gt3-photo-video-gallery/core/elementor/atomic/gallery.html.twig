@@ -1,0 +1,15 @@
+{% import 'elementor/macros' as m %}
+{% set classes = ['gt3pg-atomic-gallery'] | merge( settings.classes | default([]) ) | merge( [ base_styles.base ] ) | join(' ') %}
+{% set data_settings = {} %}
+{% for key in setting_keys %}
+{% set data_settings = data_settings | merge({ (key): attribute(settings, key) }) %}
+{% endfor %}
+<div data-id="{{ id }}" data-interaction-id="{{ interaction_id }}" data-e-type="{{ type }}" class="{{ classes }}"{{ m.render_custom_attributes(settings) }} data-e-settings="{{ data_settings|json_encode|e('html_attr') }}">
+{%- if content is defined -%}
+{{ content|raw }}
+{%- elseif (settings.source == 'gallery' and settings.gallery is empty) or (settings.source != 'gallery' and settings.images is empty) -%}
+<div class="gt3pg-atomic-gallery__placeholder">{{ i18n.empty }}</div>
+{%- else -%}
+<div class="gt3pg-atomic-gallery__placeholder">{{ i18n.loading }}</div>
+{%- endif -%}
+</div>

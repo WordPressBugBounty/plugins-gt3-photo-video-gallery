@@ -1164,11 +1164,29 @@ if(!class_exists('GT3_Post_Type_Gallery')) {
 
 			if (!is_archive()) $rendered = true;
 
+			$content = $this->render_gallery($atts);
+
+			if($isREST) {
+				$data = array(
+					'rendered' => $content,
+				);
+
+				return rest_ensure_response($data);
+			}
+
+			return $content;
+
+		}
+
+		public function render_gallery(array $atts){
+			global $post;
+
+			$content  = '';
 			$settings = $this->getSettings('gt3_gallery');
 			if(empty($atts['type'])) {
 				$atts['type'] = get_post_meta($atts['id'], '_cpt_gt3_gallery_type', true);
 			}
-			if($atts['type'] === '') {
+			if(empty($atts['type'])) {
 				$atts['type'] = $settings['defaultType'];
 			}
 			if(!in_array($atts['type'], array( 'grid', 'masonry' ), true)) {
@@ -1218,20 +1236,7 @@ if(!class_exists('GT3_Post_Type_Gallery')) {
 				$content = $gallery->render_block($settings);
 			}
 
-			if($isREST) {
-				$data = array(
-					'rendered' => $content,
-//					'attributes' => $attributes,
-//					'settings'   => $settings,
-//					'orig_atts'  => $orig_atts,
-//					'atts'       => $atts,
-				);
-
-				return rest_ensure_response($data);
-			}
-
 			return $content;
-
 		}
 
 		public function get_template($templates){

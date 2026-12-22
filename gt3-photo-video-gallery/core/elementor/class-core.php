@@ -80,6 +80,46 @@ class Core {
 		$this->widgets = Settings::instance()->getBlocks();
 
 		$this->include_files();
+
+		if($this->is_atomic_supported()) {
+			Atomic\Base::bootstrap();
+		}
+	}
+
+	private function is_atomic_supported(){
+		if(!defined('ELEMENTOR_VERSION') || version_compare(ELEMENTOR_VERSION, '4.4.0', '<')) {
+			return false;
+		}
+
+		$classes = array(
+			'\Elementor\Modules\AtomicWidgets\Module',
+			'\Elementor\Modules\AtomicWidgets\Elements\Base\Atomic_Widget_Base',
+			'\Elementor\Modules\AtomicWidgets\Elements\TemplateRenderer\Template_Renderer',
+			'\Elementor\Modules\AtomicWidgets\Controls\Base\Atomic_Control_Base',
+			'\Elementor\Modules\AtomicWidgets\Controls\Section',
+			'\Elementor\Modules\AtomicWidgets\Controls\Types\Number_Control',
+			'\Elementor\Modules\AtomicWidgets\Controls\Types\Select_Control',
+			'\Elementor\Modules\AtomicWidgets\Controls\Types\Text_Control',
+			'\Elementor\Modules\AtomicWidgets\DynamicTags\Dynamic_Prop_Type',
+			'\Elementor\Modules\AtomicWidgets\PropTypes\Attributes_Prop_Type',
+			'\Elementor\Modules\AtomicWidgets\PropTypes\Classes_Prop_Type',
+			'\Elementor\Modules\AtomicWidgets\PropTypes\Color_Prop_Type',
+			'\Elementor\Modules\AtomicWidgets\PropTypes\Primitives\Number_Prop_Type',
+			'\Elementor\Modules\AtomicWidgets\PropTypes\Primitives\String_Prop_Type',
+			'\Elementor\Modules\AtomicWidgets\PropDependencies\Manager',
+			'\Elementor\Modules\AtomicWidgets\Styles\Style_Definition',
+			'\Elementor\Modules\AtomicWidgets\Styles\Style_Variant',
+			'\Elementor\Modules\Components\PropTypes\Overridable_Prop_Type',
+		);
+
+		foreach($classes as $class) {
+			if(!class_exists($class)) {
+				return false;
+			}
+		}
+
+		return trait_exists('\Elementor\Modules\AtomicWidgets\Elements\Base\Has_Template')
+		       && \Elementor\Modules\AtomicWidgets\Module::is_active();
 	}
 
 	/**

@@ -4,7 +4,7 @@ Tags: gallery, image gallery, photo gallery, gallery block, ai
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.7.7.34
+Stable tag: 2.7.7.35
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -31,6 +31,8 @@ Your app looks at the photos themselves and reads their titles, alt text and cap
 * Your app signs in with your WordPress account, or you create a key for it
 * Needs WordPress 6.9 or newer and the free MCP Adapter plugin, which the AI Assistant page installs for you
 
+[youtube https://www.youtube.com/watch?v=wBAdhjQPTro]
+
 <h3>How to Add GT3 Photo & Video Gallery Block in Gutenberg</h3>
 In this video you will see how easily you can create gallery using GT3 Gutenberg photo & video gallery blocks.
 
@@ -43,7 +45,7 @@ Please read the plugin documentation to better understand how it work.
 [Online Documentation](https://help.gt3themes.com/gt3-photo-video-gallery-wordpress-plugin/)
 
 <h3>Elementor Compatibility</h3>
-The lite version is fully compatible with Elementor page builder. It comes with Grid and Masonry photo gallery widgets.
+The lite version is fully compatible with Elementor page builder. It comes with Grid and Masonry photo gallery widgets. With Elementor Editor V4 turned on, GT3 Grid and GT3 Masonry are also available as V4 elements.
 
 <h3>DIVI Compatibility</h3>
 The lite version has a custom post type "GT3 Galleries" that supports absolutely new "shortcode" system. You can create Grid and Masonry photo gallery and put its shortcode in the DIVI page builder.
@@ -204,6 +206,9 @@ You can add any type of the gallery block into the product description. But we a
 == Upgrade Notice ==
 
 == Changelog ==
+
+= 2.7.7.35 =
+* Added: Elementor Editor V4 support (Grid and Masonry)
 
 = 2.7.7.34 =
 * Added: AI Assistant. Connect Claude, ChatGPT, Cursor, Claude Code or another MCP app, and it can look at the photos in your galleries and read their titles, alt text and captions. Read-only: nothing on the site is changed. Off until you turn it on; needs WordPress 6.9 and the free MCP Adapter plugin
